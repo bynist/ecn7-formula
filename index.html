@@ -220,7 +220,7 @@ input.bad,select.bad{border-color:#b3261e;box-shadow:0 0 0 3px #f6d1ce}
 <p class="hint"><span class="ar">نوحّد الإطار والموردين، مو بالضرورة المنتج.</span><span class="en">Standardize the framework and suppliers, not necessarily the product.</span></p>
 <div class="row"><label for="direct"><span class="ar">نسبة الشراء المباشر من الجهة أو المشغل<small>أقل من 50% ← المقاول هو المشتري</small></span><span class="en">Share bought directly by the entity or operator<small>Below 50% → the contractor is the buyer</small></span></label><input id="direct" type="number" min="0" max="100" step="1"><span class="sc" id="sdirect">%</span></div>
 <div class="row"><label for="cov"><span class="ar">تغطية أكبر 5 عائلات مواصفات للطلب<small>70% أو أكثر ← تجميع قطاعي</small></span><span class="en">Demand covered by the top 5 spec families<small>70% or more → sector-level aggregation</small></span></label><input id="cov" type="number" min="0" max="100" step="1"><span class="sc" id="scov">%</span></div>
-<label class="chk"><input id="common" type="checkbox"> <span class="ar">مواصفة وحدة تكفي جهات من قطاعات مختلفة (مسار أفقي)</span><span class="en">One specification serves entities across sectors (horizontal route)</span></label>
+<label class="chk"><input id="common" type="checkbox"> <span class="ar">مواصفة وحدة تكفي جهات من قطاعات مختلفة (مسار حكومي شامل)</span><span class="en">One specification serves entities across sectors (government-wide route)</span></label>
 </div></section>
 <section class="stg" data-s="2">
 <button type="button" class="sh" aria-expanded="false"><span class="sn">2</span><span class="st"><small><span class="ar">المرحلة 2</span><span class="en">Stage 2</span></small><span class="ar">الكفاءة (EXPRO) <i class="cd">E</i></span><span class="en">Efficiency (EXPRO) <i class="cd">E</i></span></span><span class="sk" aria-hidden="true">✓</span></button>
@@ -380,7 +380,7 @@ LN:{L1:'Capacity coverage',L2:'Spare capacity',L3:'Local components',L4:'Land re
 NM:{pv:'Pumps and valves',ac:'Split air conditioners',pipe:'Water pipes',ehv:'EHV transformers',cab:'Power cables',cem:'Cement'},
 NS:{pv:'Pumps & valves',ac:'ACs',pipe:'Pipes',ehv:'EHV transf.',cab:'Cables',cem:'Cement'},
 REC:{A:'Unify and localize',B:'Unify for price',C:'Direct localization deal',D:'No EXPRO action'},
-gt:['Contractor buys','Horizontal','Sector-level','Not feasible'],
+gt:['G = 0 · Not feasible','G = 2 · Government-wide','G = 1 · Sector-level','G = 0 · Not feasible'],
 gd:['The contractor buys, so EXPRO cannot pool it','One specification serves entities across sectors','Pool within the sector (top 5 spec families cover 70%+)','Specifications too scattered to pool'],
 tools(q,G){const fa=G===2?'Government-wide unified framework agreement':'Sector framework agreement split into lots, or a pre-qualified list of suppliers and models';
 return {A:[['EXPRO',fa+' with a local-content requirement'],['LCGPA','Mandatory List with minimum local content, plus long-term purchase commitments to local factories (LPA model)'],['MODON','Link the agreement to factories in its cities, and give winning suppliers priority for expansion land']],
@@ -429,7 +429,7 @@ LN:{L1:'تغطية الطاقة',L2:'الطاقة الفائضة',L3:'المكو
 NM:{pv:'المضخات والصمامات',ac:'المكيفات المنفصلة',pipe:'أنابيب المياه',ehv:'محولات الجهد الفائق',cab:'كابلات الطاقة',cem:'الإسمنت'},
 NS:{pv:'مضخات وصمامات',ac:'مكيفات',pipe:'أنابيب',ehv:'محولات فائقة',cab:'كابلات',cem:'إسمنت'},
 REC:{A:'شراء موحد + توطين',B:'شراء موحد لخفض السعر',C:'اتفاقية توطين مباشرة',D:'لا تدخل من EXPRO'},
-gt:['المقاول يشتري','أفقي','قطاعي','لا يصلح'],
+gt:['G = 0 · غير ممكن','G = 2 · حكومي شامل','G = 1 · قطاعي','G = 0 · غير ممكن'],
 gd:['المقاول هو المشتري، فما تقدر EXPRO تجمّعه','مواصفة وحدة تخدم جهات من قطاعات مختلفة','تجميع داخل القطاع (أكبر 5 عائلات مواصفات تغطي 70%+)','المواصفات متفرقة ولا تصلح للتجميع'],
 tools(q,G){const fa=G===2?'اتفاقية إطارية موحدة عبر الجهات':'اتفاقية إطارية قطاعية مقسمة إلى Lots، أو قائمة موردين وموديلات مؤهلة';
 return {A:[['EXPRO',fa+' مع شرط محتوى محلي'],['LCGPA','القائمة الإلزامية مع حد أدنى للمحتوى المحلي، والتزامات شراء طويلة للمصانع المحلية (نموذج LPA)'],['MODON','ربط الاتفاقية بمصانع مدنها، وأولوية أراضي التوسع للموردين الفايزين']],
